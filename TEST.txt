@@ -54,3 +54,9 @@ This reduced the influence of documents containing excessive repetitions of the 
 Implemented URL fragment removal to prevent the same page from appearing multiple times.
 
 For example, the query "master of software engineering" initially returned unrelated course pages. After the improvements, the official Master of Software Engineering program page ranked first.
+
+With the ranking update that is ttile-based, titles containing the query
+get higher weightage and untitled files are ranked lower. This helped most
+in a query for "master of software engineering" where the before search showed
+unrelated DVD data files, but after search showed more relevant results and programs 
+being marked higher.

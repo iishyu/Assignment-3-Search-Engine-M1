@@ -20,6 +20,7 @@ def main():
 
     index = defaultdict(list)   # term -> [[doc_id, tf, imp], ...]
     docs = {}                   # doc_id -> url
+    titles = {}
     partial_paths = []
     n = 0                       # partial file number
     doc_id = 0
@@ -35,6 +36,8 @@ def main():
             continue
 
         docs[doc_id] = page["url"]
+        if page["title"]:
+            titles[doc_id] = ' '.join(page['title'].casefold().split())
         for term, cats in page["frequencies"].items():
             tf = sum(cats.values())
             imp = sum(cats.get(c, 0) for c in IMPORTANT)
@@ -68,6 +71,10 @@ def main():
 
     stats = merge.merge_partials(partial_paths)
     print(f"Merged: {stats['unique_terms']} unique terms")
+
+    with open(os.path.join("index","titles.tmp.json"), 'w', encoding="utf-8") as f:
+        json.dump(titles, f)
+    os.replace(os.path.join("index","titles.tmp.json"), os.path.join("index", "titles.json"))
 
     report.make_report("index")
 

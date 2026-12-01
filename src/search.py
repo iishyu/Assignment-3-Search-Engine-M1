@@ -18,6 +18,12 @@ class SearchEngine:
         with open(os.path.join(INDEX_DIR, "docs.json"), encoding="utf-8") as f:
             self.docs = json.load(f)
 
+        try:
+            with open(os.path.join(INDEX_DIR, "titles.json"), encoding="utf-8") as f:
+                self.titles = {int(doc_id): title for doc_id,title in json.load(f).items()}
+        except FileNotFoundError:
+            self.titles = None
+
         self.index_file = open(
             os.path.join(INDEX_DIR, "index.jsonl"),
             "r",
@@ -73,6 +79,15 @@ class SearchEngine:
                         + math.log(1 + importance) * idf
                     )
 
+        if self.titles is not None:
+            phrase = " ".join(query.casefold().split())
+            for doc_id in scores:
+                title = self.titles.get(doc_id)
+                if not title:
+                    scores[doc_id] *= 0.5
+                elif phrase in title:
+                    scores[doc_id] *= 2
+
         results = []
         seen = set()
 
@@ -112,10 +127,10 @@ def main():
 
 
             if not results:
-                print("No results found.")
+                print(f"No results found. Time elapsed is: ({elapsed_ms:.2f} ms)")
                 continue
 
-            print(f"\nTop {len(results)} results ({elapsed_ms:.2f} ms):")
+            print(f"\nTop {len(results)} results. Time elapsed is: ({elapsed_ms:.2f} ms):")
 
             for i, (url, score) in enumerate(results, 1):
                 print(f"{i}. {url}")

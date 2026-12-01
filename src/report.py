@@ -7,6 +7,7 @@ def make_report(index_dir="index"):
     docs_path = os.path.join(index_dir, "docs.json")
     lexicon_path = os.path.join(index_dir, "lexicon.json")
     index_path = os.path.join(index_dir, "index.jsonl")
+    titles_path = os.path.join(index_dir, "titles.json")
 
     # Count the indexed documents
     with open(docs_path, "r", encoding="utf-8") as file:
@@ -24,8 +25,9 @@ def make_report(index_dir="index"):
     index_size = os.path.getsize(index_path) / 1024
     lexicon_size = os.path.getsize(lexicon_path) / 1024
     docs_size = os.path.getsize(docs_path) / 1024
+    titles_size = os.path.getsize(titles_path) / 1024 if os.path.isfile(titles_path) else 0
 
-    total_size = index_size + lexicon_size + docs_size
+    total_size = index_size + lexicon_size + docs_size + titles_size
 
     # Format report 
     report = f"""# Assignment 3 - Milestone 1 Report
@@ -38,6 +40,7 @@ def make_report(index_dir="index"):
 | Index postings size (KB) | {index_size:.2f} |
 | Lexicon size (KB) | {lexicon_size:.2f} |
 | Document map size (KB) | {docs_size:.2f} |
+| Title map size (KB) | {titles_size:.2f} |
 """
 
     # Display report in terminal

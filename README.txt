@@ -3,14 +3,13 @@
 ### Step 1: Creating the Index
 
 Open the terminal in the project's root directory.
+Install the dependencies: python3 -m pip install beautifulsoup4 lxml nltk
 
-Place the DEV file inside the 'data/DEV directory'.
-
+Use the extracted DEV folder inside data/DEV. 
 
 Run:
 
-bash
-python src/indexer.py data/DEV
+python3 src/indexer.py data/DEV
 
 
 The program then processes the JSON files, extracts/tokenize the text, applies stemming, then creates an inverted index.
@@ -20,12 +19,12 @@ The generated index files are then stored in the 'index/' directory:
 - docs.json : Maps the document IDs to URLs
 - lexicon.json : Stores token locations in the index.
 - index.jsonl : Contains inverted index postings.
+- titles.json : Stores titles/page headings which are used in rankings.
 
 ### Step 2 Starting the Search Interface
 
 After generating the index, run:
 
-bash
 python src/search.py
 
 The terminal should display: 

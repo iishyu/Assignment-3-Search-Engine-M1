@@ -30,6 +30,10 @@ def extract_page(file_path):
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
 
+    title = soup.title.get_text(' ', strip=True) if soup.title else ''
+    if not title and soup.h1:
+        title = soup.h1.get_text(' ', strip=True)
+
     frequencies = defaultdict(lambda: defaultdict(int))
 
     # Process each text node
@@ -69,6 +73,7 @@ def extract_page(file_path):
 
     return {
         "url": url,
+        "title": title,
         "frequencies": {
             token: dict(counts)
             for token, counts in frequencies.items()
