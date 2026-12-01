@@ -8,21 +8,19 @@
 
 #3 "C++"
 
-#4 
+#4 "donald bren"
 
-#5
+#5 "data structures"
 
-#6 
+#6 "computer science"
 
-#7
+#7 "information retrieval"
 
-#8
+#8 "computer networks"
 
-#9
+#9 "operating systems"
 
-#10
-
-
+#10 "human computer interaction"
 
 ### Queries that work well:
 
@@ -34,14 +32,25 @@
 
 #4 "graduate admissions"
 
-#5
+#5 "ACM"
 
-#6
+#6 "artificial intelligence"
 
-#7
+#7 "database systems"
 
-#8
+#8 "software engineering"
 
-#9
+#9 "algorithms"
 
-#10
+#10 "computer security"
+
+### Search Engine Improvements
+
+A problem we had was that some queries returned duplicate URLs and ranked less relevant documents above more relevant ones. 
+
+We improved the ranking algorithm by udpating the IDF calculation and applying log scaling to improtant word frequencies
+This reduced the influence of documents containing excessive repetitions of the important words.
+
+Implemented URL fragment removal to prevent the same page from appearing multiple times.
+
+For example, the query "master of software engineering" initially returned unrelated course pages. After the improvements, the official Master of Software Engineering program page ranked first.
